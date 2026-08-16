@@ -1,37 +1,356 @@
-// Simple Coffee Shop Application JavaScript
+// Coffee Shop Application - Updated Menu Items from Image Catalog
 
 const MENU_ITEMS = [
+  // --- BAKERY ---
   {
     id: 1,
-    title: 'Artisan Rosetta Latte',
-    category: 'hot',
-    price: 320,
-    image: 'images/hero.png',
-    desc: 'Double shot espresso with silky micro-foam milk art.'
+    title: 'Almond Croissant',
+    category: 'bakery',
+    price: 410,
+    oldPrice: 455,
+    image: 'images/pastry.png',
+    desc: 'Croissant with inside almond & topping lots of almond nuts.'
   },
   {
     id: 2,
-    title: 'Salted Caramel Cold Brew',
-    category: 'cold',
-    price: 380,
-    image: 'images/iced_specialty.png',
-    desc: '18-hour slow steeped cold brew topped with salted caramel cream.'
+    title: 'Custard Croissant',
+    category: 'bakery',
+    price: 365,
+    oldPrice: 405,
+    image: 'images/pastry.png',
+    desc: '1:1 - Creamy & delicious pastry, decorated with powdered sugar.'
   },
   {
     id: 3,
-    title: 'Bandarban Pour-Over',
-    category: 'hot',
-    price: 420,
-    image: 'images/about.png',
-    desc: 'Single-origin hill tract beans with floral and honey notes.'
+    title: 'Pain Au Chocolat',
+    category: 'bakery',
+    price: 311,
+    oldPrice: 345,
+    image: 'images/pastry.png',
+    desc: '1:1 - Buttery, flaky pastry filled with rich & melted chocolate.'
   },
   {
     id: 4,
-    title: 'French Butter Croissant',
-    category: 'pastry',
-    price: 240,
+    title: 'Mini Focaccia Pizza',
+    category: 'bakery',
+    price: 376,
+    oldPrice: 405,
     image: 'images/pastry.png',
-    desc: 'Flaky golden pastry baked fresh every morning.'
+    desc: 'Full of cheesy taste and spices.'
+  },
+
+  // --- CAKE ---
+  {
+    id: 5,
+    title: 'Chocolate Velvet Noir Mousse',
+    category: 'cake',
+    price: 522,
+    oldPrice: 580,
+    image: 'images/about.png',
+    desc: 'Full of rich dark chocolate mousse.'
+  },
+  {
+    id: 6,
+    title: 'Molten Chocolate Cake',
+    category: 'cake',
+    price: 437,
+    oldPrice: 485,
+    image: 'images/about.png',
+    desc: '1:1 - Prepared with rich chocolate batter, molten center, served warm.'
+  },
+  {
+    id: 7,
+    title: 'Velvety Chocolate Slice',
+    category: 'cake',
+    price: 256,
+    oldPrice: 285,
+    image: 'images/about.png',
+    desc: 'Layer cake made with full of chocolate.'
+  },
+
+  // --- DESSERTS ---
+  {
+    id: 8,
+    title: 'Dubai Chocolate Brownie',
+    category: 'desserts',
+    price: 315,
+    oldPrice: 350,
+    image: 'images/about.png',
+    desc: 'A rich, fudgy chocolate brownie infused with coffee notes.'
+  },
+  {
+    id: 9,
+    title: 'Brownie',
+    category: 'desserts',
+    price: 158,
+    oldPrice: 175,
+    image: 'images/about.png',
+    desc: '1 pc - Prepared with premium dark chocolate & butter.'
+  },
+  {
+    id: 10,
+    title: 'Banana Bread',
+    category: 'desserts',
+    price: 140,
+    oldPrice: 155,
+    image: 'images/about.png',
+    desc: '1:1 - Sweet bread prepared with fresh bananas.'
+  },
+  {
+    id: 11,
+    title: 'Wholesome Muffin',
+    category: 'desserts',
+    price: 149,
+    oldPrice: 165,
+    image: 'images/about.png',
+    desc: '1 pc - Nutritious & filling muffin with healthy ingredients.'
+  },
+  {
+    id: 12,
+    title: 'Cinnamon Roll With Cream Cheese',
+    category: 'desserts',
+    price: 238,
+    oldPrice: 275,
+    image: 'images/about.png',
+    desc: '1:1 - Soft cinnamon dough, brown sugar swirl & cream cheese frosting.'
+  },
+
+  // --- ICED DRINKS ---
+  {
+    id: 13,
+    title: 'Iced Salted Caramel Latte',
+    category: 'iced',
+    price: 513,
+    oldPrice: 570,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, milk, ice & savory salted caramel.'
+  },
+  {
+    id: 14,
+    title: 'Iced Vanilla Latte',
+    category: 'iced',
+    price: 495,
+    oldPrice: 550,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, milk, ice & classic vanilla flavour.'
+  },
+  {
+    id: 15,
+    title: 'Iced Hazelnut Latte',
+    category: 'iced',
+    price: 495,
+    oldPrice: 550,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, milk, ice & classic hazelnut flavour.'
+  },
+  {
+    id: 16,
+    title: 'Iced Caramel Latte',
+    category: 'iced',
+    price: 495,
+    oldPrice: 550,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, milk, ice & classic caramel flavour.'
+  },
+  {
+    id: 17,
+    title: 'Iced Butter Scotch Latte',
+    category: 'iced',
+    price: 513,
+    oldPrice: 570,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, milk, ice & sweet butterscotch flavour.'
+  },
+  {
+    id: 18,
+    title: 'Iced Biscoff Latte',
+    category: 'iced',
+    price: 603,
+    oldPrice: 670,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with biscoff sauce, espresso, milk & ice.'
+  },
+  {
+    id: 19,
+    title: 'Iced Dark Chocolate',
+    category: 'iced',
+    price: 441,
+    oldPrice: 490,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with rich dark chocolate, milk & ice.'
+  },
+  {
+    id: 20,
+    title: 'Iced Dark Mocha',
+    category: 'iced',
+    price: 495,
+    oldPrice: 550,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with rich dark chocolate, espresso, milk & ice.'
+  },
+  {
+    id: 21,
+    title: 'Iced White Mocha',
+    category: 'iced',
+    price: 495,
+    oldPrice: 550,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with white chocolate, espresso, milk & ice.'
+  },
+  {
+    id: 22,
+    title: 'Iced Spanish Latte',
+    category: 'iced',
+    price: 414,
+    oldPrice: 460,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, condensed milk, regular milk & ice.'
+  },
+  {
+    id: 23,
+    title: 'Iced Americano',
+    category: 'iced',
+    price: 275,
+    oldPrice: 305,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with bold espresso shot & cold water, refreshing.'
+  },
+  {
+    id: 24,
+    title: 'Iced Latte',
+    category: 'iced',
+    price: 387,
+    oldPrice: 430,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with smooth espresso, chilled milk & ice.'
+  },
+  {
+    id: 25,
+    title: 'Iced Flat White',
+    category: 'iced',
+    price: 387,
+    oldPrice: 430,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with smooth espresso, chilled milk & ice.'
+  },
+  {
+    id: 26,
+    title: 'Iced Cappuccino',
+    category: 'iced',
+    price: 387,
+    oldPrice: 430,
+    image: 'images/iced_specialty.png',
+    desc: 'Prepared with espresso, cold milk & foamed milk.'
+  },
+
+  // --- ESPRESSO DRINKS ---
+  {
+    id: 27,
+    title: 'Nutella Latte',
+    category: 'espresso',
+    price: 459,
+    oldPrice: 510,
+    image: 'images/hero.png',
+    desc: 'Premium Nutella chocolate with espresso & whole steamed milk.'
+  },
+  {
+    id: 28,
+    title: 'Americano',
+    category: 'espresso',
+    price: 234,
+    oldPrice: 260,
+    image: 'images/hero.png',
+    desc: 'Prepared with espresso & hot water.'
+  },
+  {
+    id: 29,
+    title: 'Cappuccino',
+    category: 'espresso',
+    price: 297,
+    oldPrice: 330,
+    image: 'images/hero.png',
+    desc: 'Creamy & foamy cappuccino prepared with coffee beans.'
+  },
+  {
+    id: 30,
+    title: 'Latte',
+    category: 'espresso',
+    price: 297,
+    oldPrice: 330,
+    image: 'images/hero.png',
+    desc: 'Smooth & velvety espresso blended with steamed milk.'
+  },
+  {
+    id: 31,
+    title: 'Flat White',
+    category: 'espresso',
+    price: 297,
+    oldPrice: 330,
+    image: 'images/hero.png',
+    desc: 'Espresso shot with steamed milk.'
+  },
+  {
+    id: 32,
+    title: 'Salted Caramel Latte',
+    category: 'espresso',
+    price: 414,
+    oldPrice: 460,
+    image: 'images/hero.png',
+    desc: 'Espresso shot with steamed milk & caramel syrup.'
+  },
+  {
+    id: 33,
+    title: 'Vanilla Latte',
+    category: 'espresso',
+    price: 369,
+    oldPrice: 410,
+    image: 'images/hero.png',
+    desc: 'Espresso shot with steamed milk & vanilla syrup.'
+  },
+  {
+    id: 34,
+    title: 'Spanish Latte',
+    category: 'espresso',
+    price: 324,
+    oldPrice: 360,
+    image: 'images/hero.png',
+    desc: 'Espresso with whole milk & sweet condensed milk.'
+  },
+  {
+    id: 35,
+    title: 'Dark Mocha',
+    category: 'espresso',
+    price: 414,
+    oldPrice: 460,
+    image: 'images/hero.png',
+    desc: 'Premium dark chocolate with espresso & whole steamed milk.'
+  },
+  {
+    id: 36,
+    title: 'White Mocha',
+    category: 'espresso',
+    price: 414,
+    oldPrice: 460,
+    image: 'images/hero.png',
+    desc: 'Premium white chocolate with espresso & whole steamed milk.'
+  },
+  {
+    id: 37,
+    title: 'Hazelnut Latte',
+    category: 'espresso',
+    price: 369,
+    oldPrice: 410,
+    image: 'images/hero.png',
+    desc: 'Espresso shot with steamed milk & hazelnut syrup.'
+  },
+  {
+    id: 38,
+    title: 'Sparkling Iced Americano',
+    category: 'espresso',
+    price: 288,
+    oldPrice: 320,
+    image: 'images/hero.png',
+    desc: 'Espresso based drink with sparkling water & ice.'
   }
 ];
 
@@ -67,7 +386,10 @@ function renderMenu(category = 'all') {
         <h3 class="menu-card-title">${item.title}</h3>
         <p class="menu-card-desc">${item.desc}</p>
         <div class="menu-card-footer">
-          <span class="menu-card-price">৳${item.price}</span>
+          <div class="menu-card-price">
+            <span>৳${item.price}</span>
+            ${item.oldPrice ? `<small style="text-decoration: line-through; color: #aaa; margin-left: 6px;">৳${item.oldPrice}</small>` : ''}
+          </div>
           <button class="btn" onclick="addToCart(${item.id})">+ Add</button>
         </div>
       </div>
