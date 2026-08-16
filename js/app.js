@@ -1,4 +1,4 @@
-// Coffee Shop Application - Updated Menu Items from Image Catalog
+// Coffee Shop Application - Menu Items with Dedicated Product Images
 
 const MENU_ITEMS = [
   // --- BAKERY ---
@@ -8,7 +8,7 @@ const MENU_ITEMS = [
     category: 'bakery',
     price: 410,
     oldPrice: 455,
-    image: 'images/pastry.png',
+    image: 'images/almond_croissant.jpg',
     desc: 'Croissant with inside almond & topping lots of almond nuts.'
   },
   {
@@ -26,7 +26,7 @@ const MENU_ITEMS = [
     category: 'bakery',
     price: 311,
     oldPrice: 345,
-    image: 'images/pastry.png',
+    image: 'images/pain_au_chocolat.jpg',
     desc: '1:1 - Buttery, flaky pastry filled with rich & melted chocolate.'
   },
   {
@@ -55,7 +55,7 @@ const MENU_ITEMS = [
     category: 'cake',
     price: 437,
     oldPrice: 485,
-    image: 'images/about.png',
+    image: 'images/molten_chocolate_cake.jpg',
     desc: '1:1 - Prepared with rich chocolate batter, molten center, served warm.'
   },
   {
@@ -75,7 +75,7 @@ const MENU_ITEMS = [
     category: 'desserts',
     price: 315,
     oldPrice: 350,
-    image: 'images/about.png',
+    image: 'images/dubai_brownie.jpg',
     desc: 'A rich, fudgy chocolate brownie infused with coffee notes.'
   },
   {
@@ -84,7 +84,7 @@ const MENU_ITEMS = [
     category: 'desserts',
     price: 158,
     oldPrice: 175,
-    image: 'images/about.png',
+    image: 'images/dubai_brownie.jpg',
     desc: '1 pc - Prepared with premium dark chocolate & butter.'
   },
   {
@@ -93,7 +93,7 @@ const MENU_ITEMS = [
     category: 'desserts',
     price: 140,
     oldPrice: 155,
-    image: 'images/about.png',
+    image: 'images/pastry.png',
     desc: '1:1 - Sweet bread prepared with fresh bananas.'
   },
   {
@@ -102,7 +102,7 @@ const MENU_ITEMS = [
     category: 'desserts',
     price: 149,
     oldPrice: 165,
-    image: 'images/about.png',
+    image: 'images/pastry.png',
     desc: '1 pc - Nutritious & filling muffin with healthy ingredients.'
   },
   {
@@ -111,7 +111,7 @@ const MENU_ITEMS = [
     category: 'desserts',
     price: 238,
     oldPrice: 275,
-    image: 'images/about.png',
+    image: 'images/cinnamon_roll.jpg',
     desc: '1:1 - Soft cinnamon dough, brown sugar swirl & cream cheese frosting.'
   },
 
@@ -122,7 +122,7 @@ const MENU_ITEMS = [
     category: 'iced',
     price: 513,
     oldPrice: 570,
-    image: 'images/iced_specialty.png',
+    image: 'images/iced_salted_caramel_latte.jpg',
     desc: 'Prepared with espresso, milk, ice & savory salted caramel.'
   },
   {
@@ -381,7 +381,7 @@ function renderMenu(category = 'all') {
     const card = document.createElement('div');
     card.className = 'menu-card';
     card.innerHTML = `
-      <img src="${item.image}" alt="${item.title}">
+      <img src="${item.image}" alt="${item.title}" loading="lazy">
       <div class="menu-card-body">
         <h3 class="menu-card-title">${item.title}</h3>
         <p class="menu-card-desc">${item.desc}</p>
