@@ -7,7 +7,6 @@ const MENU_ITEMS = [
     title: 'Almond Croissant',
     category: 'bakery',
     price: 410,
-    oldPrice: 455,
     image: 'images/almond_croissant.jpg',
     desc: 'Croissant filled with inside almond & topped with sliced almonds.'
   },
@@ -16,7 +15,6 @@ const MENU_ITEMS = [
     title: 'Pain Au Chocolat',
     category: 'bakery',
     price: 311,
-    oldPrice: 345,
     image: 'images/pain_au_chocolat.jpg',
     desc: 'Flaky pastry filled with rich & melted chocolate.'
   },
@@ -25,7 +23,6 @@ const MENU_ITEMS = [
     title: 'Custard Croissant',
     category: 'bakery',
     price: 365,
-    oldPrice: 405,
     image: 'images/pastry.png',
     desc: 'Creamy pastry decorated with powdered sugar.'
   },
@@ -36,7 +33,6 @@ const MENU_ITEMS = [
     title: 'Molten Chocolate Cake',
     category: 'cake',
     price: 437,
-    oldPrice: 485,
     image: 'images/molten_chocolate_cake.jpg',
     desc: 'Rich chocolate batter with a warm molten lava center.'
   },
@@ -45,7 +41,6 @@ const MENU_ITEMS = [
     title: 'Chocolate Velvet Noir Mousse',
     category: 'cake',
     price: 522,
-    oldPrice: 580,
     image: 'images/about.png',
     desc: 'Full of rich dark velvet chocolate mousse.'
   },
@@ -56,7 +51,6 @@ const MENU_ITEMS = [
     title: 'Dubai Chocolate Brownie',
     category: 'desserts',
     price: 315,
-    oldPrice: 350,
     image: 'images/dubai_brownie.jpg',
     desc: 'Fudgy brownie infused with coffee & pistachio knafeh cream.'
   },
@@ -65,7 +59,6 @@ const MENU_ITEMS = [
     title: 'Cinnamon Roll With Cream Cheese',
     category: 'desserts',
     price: 238,
-    oldPrice: 275,
     image: 'images/cinnamon_roll.jpg',
     desc: 'Soft cinnamon spiral roll topped with rich cream cheese frosting.'
   },
@@ -76,7 +69,6 @@ const MENU_ITEMS = [
     title: 'Iced Salted Caramel Latte',
     category: 'iced',
     price: 513,
-    oldPrice: 570,
     image: 'images/iced_salted_caramel_latte.jpg',
     desc: 'Espresso, chilled milk, ice & savory salted caramel.'
   },
@@ -85,7 +77,6 @@ const MENU_ITEMS = [
     title: 'Iced Biscoff Latte',
     category: 'iced',
     price: 603,
-    oldPrice: 670,
     image: 'images/iced_specialty.png',
     desc: 'Prepared with biscoff cookie sauce, espresso, milk & ice.'
   },
@@ -94,7 +85,6 @@ const MENU_ITEMS = [
     title: 'Iced Spanish Latte',
     category: 'iced',
     price: 414,
-    oldPrice: 460,
     image: 'images/iced_specialty.png',
     desc: 'Espresso with sweet condensed milk, regular milk & ice.'
   },
@@ -105,7 +95,6 @@ const MENU_ITEMS = [
     title: 'Nutella Latte',
     category: 'espresso',
     price: 459,
-    oldPrice: 510,
     image: 'images/hero.png',
     desc: 'Premium Nutella chocolate with espresso & steamed milk.'
   },
@@ -114,7 +103,6 @@ const MENU_ITEMS = [
     title: 'Cappuccino',
     category: 'espresso',
     price: 297,
-    oldPrice: 330,
     image: 'images/hero.png',
     desc: 'Creamy & foamy cappuccino prepared with fresh roasted beans.'
   }
@@ -152,10 +140,7 @@ function renderMenu(category = 'all') {
         <h3 class="menu-card-title">${item.title}</h3>
         <p class="menu-card-desc">${item.desc}</p>
         <div class="menu-card-footer">
-          <div class="menu-card-price">
-            <span>৳${item.price}</span>
-            ${item.oldPrice ? `<small style="text-decoration: line-through; color: #aaa; margin-left: 6px;">৳${item.oldPrice}</small>` : ''}
-          </div>
+          <span class="menu-card-price">৳${item.price}</span>
           <button class="btn" onclick="addToCart(${item.id})">+ Add</button>
         </div>
       </div>
