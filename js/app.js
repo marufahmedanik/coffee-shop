@@ -1,249 +1,74 @@
-// Coffee Shop Application - Short & Concise Menu Catalog
+// Simple Coffee Shop JavaScript
 
-const MENU_ITEMS = [
-  // --- BAKERY ---
-  {
-    id: 1,
-    title: 'Almond Croissant',
-    category: 'bakery',
-    price: 410,
-    image: 'images/almond_croissant.jpg',
-    desc: 'Croissant filled with inside almond & topped with sliced almonds.'
-  },
-  {
-    id: 2,
-    title: 'Pain Au Chocolat',
-    category: 'bakery',
-    price: 311,
-    image: 'images/pain_au_chocolat.jpg',
-    desc: 'Flaky pastry filled with rich & melted chocolate.'
-  },
-  {
-    id: 3,
-    title: 'Custard Croissant',
-    category: 'bakery',
-    price: 365,
-    image: 'images/pastry.png',
-    desc: 'Creamy pastry decorated with powdered sugar.'
-  },
-
-  // --- CAKE ---
-  {
-    id: 4,
-    title: 'Molten Chocolate Cake',
-    category: 'cake',
-    price: 437,
-    image: 'images/molten_chocolate_cake.jpg',
-    desc: 'Rich chocolate batter with a warm molten lava center.'
-  },
-  {
-    id: 5,
-    title: 'Chocolate Velvet Noir Mousse',
-    category: 'cake',
-    price: 522,
-    image: 'images/about.png',
-    desc: 'Full of rich dark velvet chocolate mousse.'
-  },
-
-  // --- DESSERTS ---
-  {
-    id: 6,
-    title: 'Dubai Chocolate Brownie',
-    category: 'desserts',
-    price: 315,
-    image: 'images/dubai_brownie.jpg',
-    desc: 'Fudgy brownie infused with coffee & pistachio knafeh cream.'
-  },
-  {
-    id: 7,
-    title: 'Cinnamon Roll With Cream Cheese',
-    category: 'desserts',
-    price: 238,
-    image: 'images/cinnamon_roll.jpg',
-    desc: 'Soft cinnamon spiral roll topped with rich cream cheese frosting.'
-  },
-
-  // --- ICED DRINKS ---
-  {
-    id: 8,
-    title: 'Iced Salted Caramel Latte',
-    category: 'iced',
-    price: 513,
-    image: 'images/iced_salted_caramel_latte.jpg',
-    desc: 'Espresso, chilled milk, ice & savory salted caramel.'
-  },
-  {
-    id: 9,
-    title: 'Iced Biscoff Latte',
-    category: 'iced',
-    price: 603,
-    image: 'images/iced_specialty.png',
-    desc: 'Prepared with biscoff cookie sauce, espresso, milk & ice.'
-  },
-  {
-    id: 10,
-    title: 'Iced Spanish Latte',
-    category: 'iced',
-    price: 414,
-    image: 'images/iced_specialty.png',
-    desc: 'Espresso with sweet condensed milk, regular milk & ice.'
-  },
-
-  // --- ESPRESSO DRINKS ---
-  {
-    id: 11,
-    title: 'Nutella Latte',
-    category: 'espresso',
-    price: 459,
-    image: 'images/hero.png',
-    desc: 'Premium Nutella chocolate with espresso & steamed milk.'
-  },
-  {
-    id: 12,
-    title: 'Cappuccino',
-    category: 'espresso',
-    price: 297,
-    image: 'images/hero.png',
-    desc: 'Creamy & foamy cappuccino prepared with fresh roasted beans.'
-  }
+// 1. Menu Data Array
+const menuItems = [
+  { name: 'Espresso', price: 234, image: 'images/hero.png' },
+  { name: 'Cappuccino', price: 297, image: 'images/hero.png' },
+  { name: 'Latte', price: 297, image: 'images/hero.png' },
+  { name: 'Iced Salted Caramel Latte', price: 513, image: 'images/iced_salted_caramel_latte.jpg' },
+  { name: 'Almond Croissant', price: 410, image: 'images/almond_croissant.jpg' },
+  { name: 'Dubai Chocolate Brownie', price: 315, image: 'images/dubai_brownie.jpg' }
 ];
 
+// Shopping Cart Array
 let cart = [];
 
-// DOM Elements
-const menuGrid = document.getElementById('menu-grid');
-const filterBtns = document.querySelectorAll('.filter-btn');
-const cartBtn = document.getElementById('cart-btn');
-const cartCount = document.getElementById('cart-count');
-const cartModal = document.getElementById('cart-modal');
-const closeCartBtn = document.getElementById('close-cart');
-const cartItemsContainer = document.getElementById('cart-items');
-const cartTotalPrice = document.getElementById('cart-total-price');
-const checkoutBtn = document.getElementById('checkout-btn');
-const contactForm = document.getElementById('contact-form');
+// 2. Render Menu Items to Page
+function renderMenu() {
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
 
-// Render Short & Concise Menu Cards
-function renderMenu(category = 'all') {
-  if (!menuGrid) return;
-  menuGrid.innerHTML = '';
-
-  const filtered = category === 'all' 
-    ? MENU_ITEMS 
-    : MENU_ITEMS.filter(item => item.category === category);
-
-  filtered.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'menu-card';
-    card.innerHTML = `
-      <img src="${item.image}" alt="${item.title}" loading="lazy">
-      <div class="menu-card-body">
-        <h3 class="menu-card-title">${item.title}</h3>
-        <p class="menu-card-desc">${item.desc}</p>
-        <div class="menu-card-footer">
-          <span class="menu-card-price">৳${item.price}</span>
-          <button class="btn" onclick="addToCart(${item.id})">+ Add</button>
-        </div>
+  menuItems.forEach((item, index) => {
+    grid.innerHTML += `
+      <div class="card">
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">৳${item.price}</p>
+        <button class="btn" onclick="addToCart(${index})">Add to Cart</button>
       </div>
     `;
-    menuGrid.appendChild(card);
   });
 }
 
-// Category Filter Click Handler
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderMenu(btn.dataset.category);
-  });
-});
-
-// Add Item to Cart
-function addToCart(id) {
-  const item = MENU_ITEMS.find(i => i.id === id);
-  if (!item) return;
-
-  const existing = cart.find(c => c.id === id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...item, qty: 1 });
-  }
-
-  updateCartUI();
-  alert(`Added ${item.title} to your cart!`);
+// 3. Add Item to Cart
+function addToCart(index) {
+  cart.push(menuItems[index]);
+  updateCart();
 }
 
-// Remove / Change Quantity
-function updateQty(id, change) {
-  const item = cart.find(c => c.id === id);
-  if (!item) return;
+// 4. Update Cart UI & Total Price
+function updateCart() {
+  const cartList = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  const cartCount = document.getElementById('cart-count');
 
-  item.qty += change;
-  if (item.qty <= 0) {
-    cart = cart.filter(c => c.id !== id);
-  }
-  updateCartUI();
-}
+  cartList.innerHTML = cart.length === 0 ? '<p>Your cart is empty.</p>' : '';
+  let total = 0;
 
-// Update Cart Badge and Modal UI
-function updateCartUI() {
-  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-  const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-  cartCount.textContent = totalItems;
-  cartTotalPrice.textContent = `৳${totalPrice}`;
-
-  cartItemsContainer.innerHTML = cart.length === 0 
-    ? '<p style="text-align:center; color:#888;">Your cart is empty.</p>'
-    : '';
-
-  cart.forEach(item => {
-    const el = document.createElement('div');
-    el.className = 'cart-item';
-    el.innerHTML = `
-      <div class="cart-item-info">
-        <h4>${item.title}</h4>
-        <p>৳${item.price} x ${item.qty}</p>
-      </div>
-      <div>
-        <button class="cart-qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
-        <span style="margin: 0 6px;">${item.qty}</span>
-        <button class="cart-qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+  cart.forEach((item) => {
+    total += item.price;
+    cartList.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>৳${item.price}</span>
       </div>
     `;
-    cartItemsContainer.appendChild(el);
   });
+
+  cartCount.textContent = cart.length;
+  cartTotal.textContent = total;
 }
 
-// Open / Close Cart Modal
-cartBtn.addEventListener('click', () => cartModal.classList.add('open'));
-closeCartBtn.addEventListener('click', () => cartModal.classList.remove('open'));
-cartModal.addEventListener('click', (e) => {
-  if (e.target === cartModal) cartModal.classList.remove('open');
-});
-
-// Checkout Action
-checkoutBtn.addEventListener('click', () => {
+// 5. Checkout Function
+function checkout() {
   if (cart.length === 0) {
     alert('Your cart is empty!');
     return;
   }
-  const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  alert(`Thank you for your order! Total: ৳${total}. We will deliver shortly.`);
+  alert(`Order placed successfully! Total: ৳${document.getElementById('cart-total').textContent}`);
   cart = [];
-  updateCartUI();
-  cartModal.classList.remove('open');
-});
-
-// Contact Form Handler
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    alert('Thank you! Your booking request has been received.');
-    contactForm.reset();
-  });
+  updateCart();
 }
 
-// Initialize Application
+// Run renderMenu when page loads
 renderMenu();
